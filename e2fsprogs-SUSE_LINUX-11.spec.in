@@ -36,6 +36,8 @@ Release:        7%{_vendor}
 Summary:        Utilities for the Second Extended File System
 Url:            https://downloads.hpdd.intel.com/public/e2fsprogs/
 Provides:       ldiskfsprogs = %{version}
+Requires:       libcom_err2 = %{version}-%{release}
+Requires:       libext2fs2 = %{version}-%{release}
 Source:         %{name}-%{version}.tar.gz
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 
@@ -61,7 +63,8 @@ AutoReqProv:    on
 Obsoletes:      e2fsprogs-devel-64bit
 %endif
 #
-Requires:       libext2fs-devel = %version libblkid-devel libuuid-devel
+Requires:       libext2fs-devel = %version-%release libblkid-devel libuuid-devel
+Requires:       libcom_err-devel = %version-%release
 
 %description devel
 Dummy development package for backwards compatibility.
@@ -94,7 +97,7 @@ License:        GPL v2 or later
 Summary:        Development files for libext2fs
 Group:          Development/Libraries/C and C++
 AutoReqProv:    on
-Requires:       libext2fs2 = %version libcom_err-devel
+Requires:       libext2fs2 = %{version}-%{release} libcom_err-devel
 
 %description -n libext2fs-devel
 Development files for libext2fs.
@@ -140,7 +143,7 @@ AutoReqProv:    on
 Obsoletes:      libcom_err-devel-64bit
 %endif
 #
-Requires:       libcom_err2 = %version
+Requires:       libcom_err2 = %{version}-%{release}
 
 %description -n libcom_err-devel
 Development files for the com_err error message display library.
