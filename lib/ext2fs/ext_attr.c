@@ -1032,7 +1032,7 @@ retry:
 		size = entry->e_value_size;
 		entry_size = EXT2_EXT_ATTR_LEN(entry->e_name_len);
 		i.name_index = entry->e_name_index;
-		error = ext2fs_get_mem(size, &buffer);
+		error = ext2fs_get_mem(EXT2_EXT_ATTR_SIZE(size), &buffer);
 		if (error)
 			goto cleanup;
 		error = ext2fs_get_mem(entry->e_name_len + 1, &b_entry_name);
