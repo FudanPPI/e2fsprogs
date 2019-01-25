@@ -1340,6 +1340,23 @@ static int quota_inum_is_reserved(ext2_filsys fs, ext2_ino_t ino)
 	return 0;
 }
 
+/*
+ * Lustre FS creates special inodes - precreated objects.
+ * They are zero-sized and have special attributes:
+ * mode |= S_ISUID | S_ISGID;
+ * valid |= LA_ATIME | LA_MTIME | LA_CTIME;
+ * atime = 0;
+ * mtime = 0;
+ * ctime = 0;
+ */
+static int precreated_object(struct ext2_inode *inode)
+{
+	if (((inode->i_mode & (S_ISUID | S_ISGID)) == (S_ISUID | S_ISGID)) &&
+	     inode->i_ctime == 0)
+		return 1;
+	return 0;
+}
+
 void e2fsck_pass1(e2fsck_t ctx)
 {
 	int	i;
@@ -2126,7 +2143,8 @@ void e2fsck_pass1(e2fsck_t ctx)
 
 		if (EXT4_XTIME_FUTURE(ctx, sb, inode->i_ctime, ctx->time_fudge))
 			e2fsck_mark_inode_bad(ctx, ino, BADNESS_HIGH);
-		else if (EXT4_XTIME_ANCIENT(ctx, sb, inode->i_ctime,
+		else if (!precreated_object(inode) &&
+			 EXT4_XTIME_ANCIENT(ctx, sb, inode->i_ctime,
 					    ctx->time_fudge))
 			e2fsck_mark_inode_bad(ctx, ino, BADNESS_HIGH);
 
